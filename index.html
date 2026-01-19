@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proposal | E&A Services Group</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600&family=Michroma&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --bg-deep: #050507;
+            --bg-panel: rgba(20, 20, 25, 0.7);
+            --accent-cyan: #00f0ff;
+            --accent-purple: #9d00ff;
+            --accent-silver: #e0e0e0;
+            --text-main: #ffffff;
+            --text-muted: #9ca3af;
+            --border: 1px solid rgba(255, 255, 255, 0.1);
+            --glow-cyan: 0 0 20px rgba(0, 240, 255, 0.15);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            font-family: 'Space Grotesk', sans-serif;
+            overflow-x: hidden;
+            background-image: linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: moveGrid 20s linear infinite;
+        }
+
+        @keyframes moveGrid {
+            0% { background-position: 0 0; }
+            100% { background-position: 50px 50px; }
+        }
+
+        /* --- FLOATING CUBES --- */
+        .cubes-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            overflow: hidden;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .cube {
+            position: absolute;
+            border: 1px solid rgba(0, 240, 255, 0.15);
+            background: linear-gradient(135deg, rgba(0, 240, 255, 0.03), rgba(157, 0, 255, 0.03));
+            backdrop-filter: blur(1px);
+            animation: float-cube linear infinite;
+        }
+
+        .cube::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, rgba(0, 240, 255, 0.1), transparent);
+        }
+
+        .cube:nth-child(1) { width: 80px; height: 80px; left: 5%; animation-duration: 25s; animation-delay: 0s; }
+        .cube:nth-child(2) { width: 40px; height: 40px; left: 15%; animation-duration: 20s; animation-delay: -5s; }
+        .cube:nth-child(3) { width: 120px; height: 120px; left: 25%; animation-duration: 30s; animation-delay: -10s; }
+        .cube:nth-child(4) { width: 60px; height: 60px; left: 40%; animation-duration: 22s; animation-delay: -3s; }
+        .cube:nth-child(5) { width: 100px; height: 100px; left: 55%; animation-duration: 28s; animation-delay: -8s; }
+        .cube:nth-child(6) { width: 50px; height: 50px; left: 65%; animation-duration: 18s; animation-delay: -2s; }
+        .cube:nth-child(7) { width: 70px; height: 70px; left: 75%; animation-duration: 24s; animation-delay: -12s; }
+        .cube:nth-child(8) { width: 90px; height: 90px; left: 85%; animation-duration: 26s; animation-delay: -6s; }
+
+        @keyframes float-cube {
+            0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-20vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* --- ACCESS SCREEN --- */
+        #access-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--bg-deep);
+            z-index: 10000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .access-container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 3rem;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .access-title {
+            font-family: 'Michroma', sans-serif;
+            color: var(--accent-cyan);
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: 2px;
+        }
+
+        .access-subtitle {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+        }
+
+        #access-code {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--accent-cyan);
+            color: #fff;
+            font-family: 'Michroma', sans-serif;
+            font-size: 2rem;
+            padding: 1rem;
+            width: 200px;
+            text-align: center;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            outline: none;
+            letter-spacing: 10px;
+            transition: 0.3s;
+        }
+
+        #access-code:focus {
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
+        }
+
+        #access-btn {
+            background: var(--accent-cyan);
+            color: #000;
+            border: none;
+            padding: 1rem 2rem;
+            font-family: 'Michroma', sans-serif;
+            font-size: 1rem;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: 0.3s;
+            width: 100%;
+        }
+
+        #access-btn:hover {
+            background: #fff;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+        }
+
+        #access-error {
+            color: #ff3333;
+            font-family: 'JetBrains Mono', monospace;
+            margin-bottom: 1rem;
+            height: 1.2rem;
+            opacity: 0;
+            transition: 0.3s;
+        }
+
+        /* --- LOADING SCREEN --- */
+        #loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--bg-deep);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.8s ease-out;
+        }
+
+        .loader-container {
+            width: 300px;
+            position: relative;
+        }
+
+        .loading-text {
+            font-family: 'Michroma', sans-serif;
+            color: var(--accent-cyan);
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            text-align: center;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+        }
+
+        .loading-bar-bg {
+            width: 100%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 2px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .loading-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: var(--accent-cyan);
+            box-shadow: 0 0 15px var(--accent-cyan);
+            transition: width 0.1s linear;
+            position: relative;
+        }
+
+        .loading-stats {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            margin-top: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* Hide main content initially */
+        .container, .lang-selector, #scrollTopBtn {
+            opacity: 0;
+            transition: opacity 1s ease-in;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* --- TYPOGRAPHY --- */
+        h1, h2, h3 { font-family: 'Michroma', sans-serif; text-transform: uppercase; }
+        .mono { font-family: 'JetBrains Mono', monospace; }
+
+        /* --- HEADER --- */
+        header {
+            text-align: center;
+            margin-bottom: 6rem;
+            padding-bottom: 4rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin-bottom: 1rem;
+            background: linear-gradient(180deg, #fff 0%, #aaa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* --- PRODUCT CARDS --- */
+        .product-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 6rem;
+        }
+
+        .product-card {
+            background: var(--bg-panel);
+            border: var(--border);
+            border-radius: 24px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            backdrop-filter: blur(20px);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+            border-color: var(--accent-cyan);
+        }
+
+        .card-visual {
+            background: linear-gradient(135deg, rgba(255,255,255,0.03), rgba(0,0,0,0.2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            border-right: none;
+            border-bottom: var(--border);
+            position: relative;
+            height: 150px;
+        }
+
+        .visual-icon {
+            font-size: 3rem;
+            color: #fff;
+            text-shadow: 0 0 20px var(--accent-cyan);
+        }
+
+        .card-content {
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .product-role {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--accent-cyan);
+            font-size: 0.8rem;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .product-title {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #fff;
+        }
+
+        .explanation-box {
+            margin-bottom: 2rem;
+        }
+
+        .explanation-text {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .price-row {
+            margin-top: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 1rem;
+        }
+
+        .price-label { font-size: 0.8rem; color: var(--text-muted); }
+        .price-value { font-size: 1.5rem; font-family: 'Michroma'; color: #fff; }
+
+        /* --- TOTALS --- */
+        .totals-box {
+            background: #000;
+            border: 1px solid var(--accent-silver);
+            border-radius: 24px;
+            padding: 3rem;
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+            box-shadow: 0 0 50px rgba(255,255,255,0.05);
+        }
+
+        .total-amount {
+            font-family: 'Michroma';
+            font-size: 3.5rem;
+            color: #fff;
+            margin-bottom: 1rem;
+            display: block;
+            text-shadow: 0 0 30px rgba(255,255,255,0.2);
+        }
+
+        .btn-approve {
+            background: #fff;
+            color: #000;
+            padding: 1rem 3rem;
+            border-radius: 50px;
+            font-family: 'Michroma';
+            font-size: 0.9rem;
+            text-decoration: none;
+            text-transform: uppercase;
+            transition: 0.3s;
+            display: inline-block;
+            margin-top: 1rem;
+        }
+
+        .btn-approve:hover {
+            background: var(--accent-cyan);
+            box-shadow: 0 0 20px var(--accent-cyan);
+        }
+
+        /* --- MOBILE --- */
+        @media (max-width: 900px) {
+            .container { padding: 4rem 1.5rem; }
+            .product-section { grid-template-columns: 1fr; gap: 1.5rem; }
+            .totals-box { width: 100%; padding: 2rem 1.5rem; }
+            .total-amount { font-size: 2.2rem; word-break: break-word; }
+            h1 { font-size: 1.8rem; line-height: 1.2; }
+            .product-title { font-size: 1.3rem; }
+            .card-content { padding: 1.5rem; }
+            .card-visual { height: 120px; padding: 1.5rem; }
+            .visual-icon { font-size: 2.5rem; }
+            
+            /* Access Screen Fixes */
+            .access-container { padding: 2rem 1.5rem; width: 90%; max-width: 350px; }
+            .access-title { font-size: 1.2rem; }
+            #access-code { width: 100%; font-size: 1.5rem; letter-spacing: 5px; }
+            
+            /* Loader Fixes */
+            .loader-container { width: 85%; }
+            .loading-text { font-size: 1rem; }
+        }
+
+        @media (max-width: 480px) {
+            header { margin-bottom: 4rem; padding-bottom: 2rem; }
+            .container { padding: 3rem 1rem; }
+            .btn-approve { padding: 1rem 2rem; width: 100%; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ACCESS CODE SCREEN -->
+    <div id="access-screen">
+        <div class="access-container">
+            <div class="access-title">CLIENT PORTAL</div>
+            <p class="access-subtitle">Enter access code to view proposal</p>
+            <input type="password" id="access-code" placeholder="_ _ _ _" maxlength="4">
+            <div id="access-error">ACCESS DENIED</div>
+            <button id="access-btn" onclick="checkAccess()">VIEW PROPOSAL</button>
+        </div>
+    </div>
+
+    <!-- LOADING SCREEN -->
+    <div id="loading-screen" style="display: none; opacity: 0;">
+        <div class="loader-container" id="loader-bar-container">
+            <div class="loading-text">GENERATING PREVIEW...</div>
+            <div class="loading-bar-bg">
+                <div class="loading-bar-fill" id="progress-bar"></div>
+            </div>
+            <div class="loading-stats">
+                <span id="loading-status">CONNECTING</span>
+                <span id="loading-percent">0%</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- BACKGROUND CUBES -->
+    <div class="cubes-container">
+        <div class="cube"></div><div class="cube"></div><div class="cube"></div><div class="cube"></div>
+        <div class="cube"></div><div class="cube"></div><div class="cube"></div><div class="cube"></div>
+    </div>
+
+    <div class="container">
+        
+        <header>
+            <span class="brand mono">DIGITAL SOLUTIONS PROPOSAL</span>
+            <h1>E&A SERVICES GROUP LLC</h1>
+            <p class="mono" style="color: var(--text-muted);">WEB DEVELOPMENT & CMS INTEGRATION</p>
+        </header>
+
+        <!-- SECTION 1: WEBSITES -->
+        <h2 style="color: #fff; font-family: 'Michroma'; margin-bottom: 2rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 1rem;">PROJECT SCOPE</h2>
+        <div class="product-section">
+
+            <!-- WEBSITE 1: E&A Services -->
+            <div class="product-card">
+                <div class="card-visual">
+                    <div class="visual-icon">🏗️</div>
+                </div>
+                <div class="card-content">
+                    <span class="product-role">Core Platform</span>
+                    <h3 class="product-title">E&A Services Group</h3>
+                    <div class="explanation-box">
+                        <p class="explanation-text">
+                            <strong>Renovation & Remodeling Website</strong><br><br>
+                            A custom-designed, mobile-responsive website tailored to showcase your renovation projects. Includes a modern layout, service descriptions, and contact forms.
+                        </p>
+                    </div>
+                    <div class="price-row">
+                        <div class="price-label">Development Cost</div>
+                        <div class="price-value">$500.00</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WEBSITE 2: New Construction -->
+            <div class="product-card">
+                <div class="card-visual">
+                    <div class="visual-icon">🏡</div>
+                </div>
+                <div class="card-content">
+                    <span class="product-role">Secondary Platform</span>
+                    <h3 class="product-title">New Construction Co. (TBD)</h3>
+                    <div class="explanation-box">
+                        <p class="explanation-text">
+                            <strong>Home Construction Website</strong><br><br>
+                            A dedicated website for your new home construction business (Company Name TBD). We will build the framework now and apply the branding once the name is finalized.
+                        </p>
+                    </div>
+                    <div class="price-row">
+                        <div class="price-label">Development Cost</div>
+                        <div class="price-value">$500.00</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CMS / DASHBOARD -->
+            <div class="product-card">
+                <div class="card-visual">
+                    <div class="visual-icon">⚙️</div>
+                </div>
+                <div class="card-content">
+                    <span class="product-role">Management System</span>
+                    <h3 class="product-title">Dynamic Dashboard</h3>
+                    <div class="explanation-box">
+                        <p class="explanation-text">
+                            <strong>Client Control Panel</strong><br><br>
+                            Includes a user-friendly dashboard for your staff/VAs. You can easily add new completed projects (text & images) or update content without needing a developer. You have full control.
+                        </p>
+                    </div>
+                    <div class="price-row">
+                        <div class="price-label">Integration</div>
+                        <div class="price-value">INCLUDED</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ADDITIONAL FEATURES & NOTES -->
+        <h2 style="color: #fff; font-family: 'Michroma'; margin-bottom: 2rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 1rem;">INCLUDED FEATURES & TERMS</h2>
+        <div class="product-section">
+            
+            <div class="product-card" style="height: auto;">
+                <div class="card-content">
+                    <h3 class="product-title" style="font-size: 1.2rem;">📧 Professional Email & Media</h3>
+                    <p class="explanation-text" style="font-size: 0.9rem;">
+                        We will set up professional email addresses (e.g., info@easervicesgroupllc.com) for your team. We will also populate the sites with high-quality stock media (non-copyright) to start, which can be replaced by your real project photos later via the dashboard.
+                    </p>
+                </div>
+            </div>
+
+            <div class="product-card" style="height: auto;">
+                <div class="card-content">
+                    <h3 class="product-title" style="font-size: 1.2rem;">🌐 Domain, Hosting & Support</h3>
+                    <p class="explanation-text" style="font-size: 0.9rem;">
+                        <strong>Hosting & Management:</strong> We manage the hosting environment to monitor for downtime and ensure security. (Approx $30/mo passthrough cost).<br><br>
+                        <strong>30-Day Structural Warranty:</strong> Structural code changes are included for FREE for 30 days after launch. (Media updates are always free via your dashboard). After 30 days, structural development changes incur a standard fee based on complexity.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- GRAND TOTAL -->
+        <div class="totals-box">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; padding-bottom: 0.5rem; border-bottom: 1px solid rgba(255,255,255,0.1); max-width: 300px; margin-left: auto; margin-right: auto;">
+                <span class="mono" style="color: var(--text-muted); font-size: 0.9rem;">E&A WEB DEV</span>
+                <span class="mono" style="color: #fff; font-size: 0.9rem;">$500.00</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 2rem; max-width: 300px; margin-left: auto; margin-right: auto;">
+                <span class="mono" style="color: var(--text-muted); font-size: 0.9rem;">CONSTRUCTION WEB DEV</span>
+                <span class="mono" style="color: #fff; font-size: 0.9rem;">$500.00</span>
+            </div>
+
+            <span class="total-label">TOTAL DEVELOPMENT COST</span>
+            <span class="total-amount">$1,000.00</span>
+            
+            <div style="margin-bottom: 2rem;">
+                <p class="mono" style="font-size: 0.9rem; color: var(--accent-cyan); margin-bottom: 0.5rem;">
+                    DEPOSIT DUE TODAY (50%): $500.00
+                </p>
+                <p class="mono" style="font-size: 0.75rem; color: var(--text-muted);">
+                    Remaining balance ($500) due upon completion of BOTH projects.
+                </p>
+                
+                <!-- PAYMENT OPTIONS GRID -->
+                <div style="margin-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 2rem; text-align: left;">
+                    <p class="mono" style="font-size: 0.7rem; color: var(--text-muted); margin-bottom: 1.5rem; text-align: center; letter-spacing: 2px;">SECURE PAYMENT CHANNELS</p>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem;">
+                        
+                        <!-- Zelle Option -->
+                        <div style="background: rgba(0, 240, 255, 0.05); border: 1px solid var(--accent-cyan); padding: 1.5rem; border-radius: 12px; position: relative;">
+                            <div style="position: absolute; top: 0; right: 0; background: var(--accent-cyan); color: #000; font-size: 0.6rem; font-weight: bold; padding: 4px 8px; border-bottom-left-radius: 8px; font-family: 'Michroma';">PREFERRED</div>
+                            <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">⚡</div> 
+                            <h4 style="color: #fff; font-size: 0.9rem; margin-bottom: 0.2rem; font-family: 'Michroma';">Zelle Transfer</h4>
+                            <p style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 1rem;">Instant & No Fees</p>
+                            
+                            <div style="background: rgba(0,0,0,0.3); padding: 0.8rem; border-radius: 6px; margin-bottom: 1rem; border: 1px dashed rgba(255,255,255,0.1); text-align: center;">
+                                <code style="color: var(--accent-cyan); font-size: 0.85rem; user-select: all;">alabasterzstore@gmail.com</code>
+                            </div>
+                            <p style="font-size: 0.7rem; color: #ccc; line-height: 1.4;">
+                                • Send <strong>$500.00</strong><br>
+                                • Screenshot receipt<br>
+                                • Email to contact@
+                            </p>
+                        </div>
+
+                        <!-- Credit Card Option -->
+                        <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.1); padding: 1.5rem; border-radius: 12px;">
+                            <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">💳</div>
+                            <h4 style="color: #fff; font-size: 0.9rem; margin-bottom: 0.2rem; font-family: 'Michroma';">Credit Card</h4>
+                            <p style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 1rem;">Secure Online Payment</p>
+                            
+                            <p style="font-size: 0.75rem; color: #ff9999; margin-bottom: 1rem; border-left: 2px solid #ff3333; padding-left: 0.5rem; line-height: 1.4;">
+                                <strong>+5% Processing Fee</strong><br>
+                                <span style="opacity: 0.8;">Total Charge: $525.00</span>
+                            </p>
+                            
+                            <a href="mailto:contact@alabasterautomation.com?subject=Payment Link Request&body=Hi, I would like to pay the $500 deposit via Credit Card link." 
+                               style="display: block; text-align: center; background: rgba(255,255,255,0.1); color: #fff; text-decoration: none; font-size: 0.75rem; padding: 0.6rem; border-radius: 4px; border: 1px solid rgba(255,255,255,0.2); transition: 0.2s;">
+                               Request Payment Link &rarr;
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <a href="#" class="btn-approve">ACCEPT PROPOSAL</a>
+            <div style="margin-top: 1rem;">
+                <a href="print_web_estimate.html" target="_blank" class="btn-approve" style="background: transparent; border: 1px solid rgba(255,255,255,0.3); color: #fff; font-size: 0.8rem; padding: 0.75rem 2rem;">PRINT PDF VERSION</a>
+            </div>
+        </div>
+
+        <footer style="text-align: center; margin-top: 6rem; color: #444; font-size: 0.8rem;">
+            <div style="margin-bottom: 0.5rem;">&copy; 2026 ALABASTER AUTOMATION. CONFIDENTIAL.</div>
+            <a href="mailto:contact@alabasterautomation.com" style="color: var(--accent-cyan); text-decoration: none; font-family: 'JetBrains Mono';">contact@alabasterautomation.com</a>
+        </footer>
+
+    </div>
+
+    <script>
+        // --- ACCESS CODE LOGIC ---
+        function checkAccess() {
+            const codeInput = document.getElementById('access-code');
+            const errorMsg = document.getElementById('access-error');
+            const accessScreen = document.getElementById('access-screen');
+            const loadingScreen = document.getElementById('loading-screen');
+
+            if (codeInput.value === '8595') {
+                errorMsg.style.opacity = '0';
+                loadingScreen.style.display = 'flex';
+                loadingScreen.style.opacity = '1'; 
+                startLoadingSequence();
+                accessScreen.style.opacity = '0';
+                setTimeout(() => { accessScreen.style.display = 'none'; }, 500);
+            } else {
+                errorMsg.style.opacity = '1';
+                codeInput.value = '';
+                codeInput.focus();
+            }
+        }
+
+        document.getElementById('access-code').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') checkAccess();
+        });
+
+        // --- LOADING SCREEN LOGIC ---
+        function startLoadingSequence() {
+            const progressBar = document.getElementById('progress-bar');
+            const percentText = document.getElementById('loading-percent');
+            const statusText = document.getElementById('loading-status');
+            const loadingScreen = document.getElementById('loading-screen');
+            const mainContent = document.querySelectorAll('.container');
+            
+            let width = 0;
+            const interval = setInterval(() => {
+                if (width >= 100) {
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        loadingScreen.style.opacity = '0';
+                        setTimeout(() => {
+                            loadingScreen.style.display = 'none';
+                            mainContent.forEach(el => el.style.opacity = '1');
+                        }, 800);
+                    }, 500);
+                } else {
+                    width += Math.random() * 5; 
+                    if (width > 100) width = 100;
+                    progressBar.style.width = width + '%';
+                    percentText.innerText = Math.floor(width) + '%';
+                    if(width < 50) statusText.innerText = "LOADING ASSETS...";
+                    else statusText.innerText = "PREPARING ESTIMATE...";
+                }
+            }, 30);
+        }
+    </script>
+</body>
+</html>

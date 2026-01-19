@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estimate - E&A Services Group</title>
+    <style>
+        @media print {
+            body { 
+                -webkit-print-color-adjust: exact; 
+                print-color-adjust: exact;
+            }
+            .no-print {
+                display: none;
+            }
+            @page {
+                margin: 1cm;
+            }
+        }
+
+        body {
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            color: #333;
+            line-height: 1.5;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: #fff;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 3rem;
+            border-bottom: 2px solid #000;
+            padding-bottom: 1rem;
+        }
+
+        .company-name {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #000;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .document-title {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: #666;
+            text-align: right;
+        }
+
+        .meta-info {
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-bottom: 1px solid #ddd;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            color: #000;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+        }
+
+        th {
+            text-align: left;
+            padding: 0.8rem 0.5rem;
+            border-bottom: 1px solid #000;
+            font-weight: 600;
+            color: #000;
+        }
+
+        td {
+            padding: 0.8rem 0.5rem;
+            border-bottom: 1px solid #eee;
+            vertical-align: top;
+        }
+
+        .col-qty, .col-price, .col-total {
+            text-align: right;
+        }
+
+        .col-price {
+            width: 120px;
+        }
+
+        .col-total {
+            width: 120px;
+            font-weight: 500;
+        }
+
+        .summary-section {
+            margin-top: 2rem;
+            width: 50%;
+            margin-left: auto;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0.5rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .summary-row.total {
+            border-bottom: 2px solid #000;
+            border-top: 2px solid #000;
+            margin-top: 1rem;
+            font-weight: bold;
+            font-size: 1.2rem;
+            padding: 1rem 0.5rem;
+        }
+
+        .notes {
+            margin-top: 4rem;
+            font-size: 0.85rem;
+            color: #666;
+            border-top: 1px solid #ddd;
+            padding-top: 1rem;
+        }
+
+        .notes h4 {
+            color: #000;
+            margin-bottom: 0.5rem;
+        }
+
+        .btn-print {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #000;
+            color: #fff;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: all 0.2s;
+        }
+
+        .btn-back {
+            position: fixed;
+            top: 20px;
+            right: 140px;
+            background: #fff;
+            color: #000;
+            padding: 10px 20px;
+            border: 1px solid #000;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .item-desc {
+            font-size: 0.85rem;
+            color: #666;
+            margin-top: 2px;
+        }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" class="no-print btn-back">&larr; Back</a>
+    <button onclick="window.print()" class="no-print btn-print">Save as PDF</button>
+
+    <div class="header">
+        <div class="company-detail">
+            <div class="company-name">Alabaster Automation</div>
+            <div class="meta-info">contact@alabasterautomation.com</div>
+        </div>
+        <div class="document-title">
+            ESTIMATE
+            <div class="meta-info" id="current-date">Date: </div>
+        </div>
+    </div>
+
+    <div style="margin-bottom: 3rem;">
+        <div style="font-size: 0.8rem; text-transform: uppercase; color: #666; margin-bottom: 0.2rem;">Prepared For</div>
+        <div style="font-size: 1.4rem; font-weight: bold;">E&A Services Group & Partner</div>
+        <div style="font-size: 1rem; color: #444;">Dual Website Development Project</div>
+    </div>
+
+    <!-- SERVICES SECTION -->
+    <div class="section-title">Development Services</div>
+    <table>
+        <thead>
+            <tr>
+                <th>Item & Description</th>
+                <th class="col-price">Cost</th>
+                <th class="col-total">Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>
+                    <strong>Custom Website Development (E&A Services)</strong>
+                    <div class="item-desc">
+                        Professional, mobile-responsive website design for Renovation & Remodeling services.<br>
+                        Includes portfolio gallery, service pages, and contact forms.
+                    </div>
+                </td>
+                <td class="col-price">$500.00</td>
+                <td class="col-total">$500.00</td>
+            </tr>
+            <tr>
+                <td>
+                    <strong>Custom Website Development (New Construction Co.)</strong>
+                    <div class="item-desc">
+                        Professional, mobile-responsive website design for New Home Construction.<br>
+                        Name TBD. We will build the infrastructure now and apply branding once finalized.
+                    </div>
+                </td>
+                <td class="col-price">$500.00</td>
+                <td class="col-total">$500.00</td>
+            </tr>
+            <tr>
+                <td>
+                    <strong>Dynamic Dashboard & CMS Integration</strong>
+                    <div class="item-desc">
+                        Staff/VA portal to easily add/edit project portfolios (Images & Text).<br>
+                        Allows full content management by the owner without coding.
+                    </div>
+                </td>
+                <td class="col-price">Included</td>
+                <td class="col-total">$0.00</td>
+            </tr>
+            <tr>
+                <td>
+                    <strong>Professional Email Setup</strong>
+                    <div class="item-desc">Configuration of business emails (e.g., name@easervicesgroupllc.com).</div>
+                </td>
+                <td class="col-price">Included</td>
+                <td class="col-total">$0.00</td>
+            </tr>
+            <tr>
+                <td>
+                    <strong>Stock Media Licensing</strong>
+                    <div class="item-desc">Initial setup with high-quality stock images (placeholder for future real photos).</div>
+                </td>
+                <td class="col-price">Included</td>
+                <td class="col-total">$0.00</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="summary-section">
+        <div class="summary-row total">
+            <span>Project Total</span>
+            <span>$1,000.00</span>
+        </div>
+        <div class="summary-row" style="color: #666; font-size: 0.9rem;">
+            <span>Deposit Due Today (50%)</span>
+            <span>$500.00</span>
+        </div>
+    </div>
+
+    <div style="margin-top: 2rem; border: 1px solid #ddd; padding: 1rem;">
+        <h4 style="margin: 0 0 0.5rem 0; font-size: 0.9rem;">Payment Instructions</h4>
+        <div style="font-size: 0.85rem; color: #444;">
+            <p style="margin: 0 0 0.5rem 0;"><strong>Zelle (Preferred):</strong> alabasterzstore@gmail.com (Send screenshot to contact@alabasterautomation.com)</p>
+            <p style="margin: 0;"><strong>Credit Card:</strong> Available upon request via secure link (5% processing fee applies).</p>
+        </div>
+    </div>
+
+    <div class="notes">
+        <h4>Terms & Conditions</h4>
+        <p><strong>1. Payment Schedule:</strong> A 50% deposit ($500.00) is required to commence work. The remaining balance ($500.00) is due upon the completion of BOTH projects.</p>
+        <p><strong>2. Hosting Management:</strong> We will handle hosting management to ensure uptime monitoring. Costs (~$30/mo) are passed through to the client.</p>
+        <p><strong>3. Warranty:</strong> Structural website changes are free for 30 days after launch. Afterwards, structural code changes incur standard development fees. Content updates via the dashboard are always free.</p>
+        <p><strong>4. Media:</strong> Websites will launch with stock media. It is the client's responsibility to provide real project photos for replacement via the dashboard at their convenience.</p>
+    </div>
+
+    <script>
+        // Set current date
+        const dateElement = document.getElementById('current-date');
+        const now = new Date();
+        const options = { year: 'numeric', month: 'long', day: 'numeric' };
+        dateElement.innerHTML = 'Date: ' + now.toLocaleDateString('en-US', options);
+    </script>
+</body>
+</html>
